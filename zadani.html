@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assignment - Format for Moodle</title>
+</head>
+<body>
+<p>V rámci tohoto zadání vytvoříte úkolníček jako webovou aplikaci postavenou na
+    architektuře MVC s využitím OOP.</p>
+<p>Výsledek:</p>
+<p><img class="img-fluid"
+        src="https://moodle.skolakrizik.cz/draftfile.php/14493/user/draft/820691943/image.png"
+        width="239" height="164"></p>
+<p></p>
+<ul class="nav nav-pills ukol-tabs"
+    style="display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 12px; background: #f4f4f7; border-radius: 999px;"
+    role="tablist">
+    <li class="nav-item"><a class="nav-link active" role="tab" href="#zakladni"
+                            data-toggle="tab" data-bs-toggle="tab">Postup</a></li>
+    <li class="nav-item"><a class="nav-link" role="tab" href="#slozitejsi"
+                            data-toggle="tab" data-bs-toggle="tab">Specifikace</a></li>
+</ul>
+<div class="tab-content"
+     style="padding: 16px; border: 1px solid #e4e4ea; border-radius: 12px;">
+    <div id="zakladni" class="tab-pane fade show active" role="tabpanel">
+        <h3>1. Vytvořte souborovou strukturu<img class="img-fluid"
+                                                 style="float: right;"
+                                                 src="https://moodle.skolakrizik.cz/draftfile.php/14493/user/draft/820691943/image%20%281%29.png"
+                                                 width="187" height="177"></h3>
+        <p>Ve svém projektu vytvořte 4 soubory:</p>
+        <ul>
+            <li><strong>index.html</strong> se základní strukturou</li>
+            <li>3 JavaScriptové soubory: <strong>controller.js</strong>,
+                <strong>view.js</strong>, <strong>model.js</strong></li>
+        </ul>
+        <p></p>
+        <h3>2. Připojení JavaScript souboru do index.html</h3>
+        <p>Do HTML souboru připojte pouze soubor controller.js a přidejte mu atribut
+            <em>type</em> s hodnotou <em>module</em>. Tento atribut z JavaScript
+            souboru udělá <em>modul</em>, takže může pomocí <em>import</em> načítat
+            kód z jiných souborů.</p>
+        <pre
+                class="language-markup"><code>&lt;script src="controller.js" type="module"&gt;&lt;/script&gt;</code></pre>
+        <p></p>
+        <h3>3. Vytváření modelu</h3>
+        <p>Model obecně obsahuje logiku aplikace. V našem případě bude obsahovat
+            pole, do kterého se ukládají úkoly a metody pro práci s tímto polem
+            (přidání úkolu a získání všech úkolů).</p>
+        <p>Jako první vytvořte třídu <strong>Model</strong>, který bude obsahovat
+            privátní vlastnost <strong>tasks</strong>, kde se budou ukládat jednotlivé
+            úkoly, a uložte do ní prázdné pole. Privátní vlastnost vytvoříme, když
+            před název vlastnosti přidáme <strong>#</strong>.</p>
+        <pre class="language-javascript"><code>export class Model {
+    #tasks = [];
+}</code></pre>
+        <p>Slovo <strong>export</strong> před třídou umožní, abychom ji mohli použít
+            v jiném souboru. </p>
+        <p>Nyní přejděte do souboru controller.js, do kterého třídu Model
+            naimportujte. Tato část kódu se bude nacházet na prvním řádku v souboru:
+        </p>
+        <pre
+                class="language-javascript"><code>import { Model } from './model.js';</code></pre>
+        <p>Soubor controller.js je připojený v HTML, a proto se při načtení stránky
+            spustí. Pokud budete chtít metody testovat, vytvořte si zde instanci třídy
+            a metody volejte tady. Na sestavení logiky controlleru se podíváme v 5.
+            kroku.</p>
+        <p>(Přejděte zpět do souboru model.js)</p>
+        <p>Dále do třídy přidejte dvě metody, jednu <strong>add</strong>, která
+            umožní přidat položku do pole a druhou <strong>getAll</strong>, která
+            umožní získat všechny položky z pole tasks.</p>
+        <pre class="language-javascript"><code>getAll() {
+    // Vracení všech úkolů z pole tasks
+}
+
+add(task) {
+    // Přidaní nového úkolu do pole tasks
+}</code></pre>
+        <p>Teď doplňte těla těchto metod. Parametr <strong>task</strong> v metodě
+            <strong>add</strong> bude text úkolu.</p>
+        <p>Než se posuneme dál, bude potřeba přidat metodu s callbackem, který se
+            bude volat, pokud nastane změna v poli <strong>tasks</strong> neboli, když
+            se zavolá metoda <strong>add.</strong></p>
+        <p>Přidejte novou privátní vlastnost <strong>onChange</strong>, která bude
+            představovat náš callback a také metodu, která bude tento callback
+            nastavovat.</p>
+        <pre class="language-javascript"><code>#onChange = () =&gt; {};
+
+onChange(callback) {
+    this.#onChange = callback;
+}</code></pre>
+        <p>Na konec metody <strong>add </strong>přidejte volání našeho callbacku
+            <strong>onChange</strong> s parametrem pole <strong>tasks</strong>.</p>
+        <pre
+                class="language-javascript"><code>this.#onChange(this.getAll());</code></pre>
+        <p></p>
+        <h3>4. Vytváření view</h3>
+        <p>View obecně obsahuje vykreslení obsahu pro uživatele. V našem případě
+            bude vykreslovat input s tlačítkem pro zadání úkolu a list všech úkolů.
+        </p>
+        <p>Jako první v souboru view.js vytvořte třídu <strong>View</strong>. Ve
+            třídě deklarujte čtyři privátní vlastnosti, které budou představovat HTML
+            elementy, a to <strong>form</strong>, <strong>button</strong>,
+            <strong>input</strong>, <strong>list</strong>.</p>
+        <p>Vytvořte konstruktor, což je metoda, která se volá při vytváření objektu.
+            V něm se vytvoří jednotlivé HTML elementy a vloží se do dokumentu.</p>
+        <pre class="language-javascript"><code>constructor() {
+    this.#form = document.createElement('form');
+    this.#input = document.createElement('input');
+    this.#button = document.createElement('button');
+    this.#list = document.createElement('ul');
+
+    this.#button.textContent = 'Přidat';
+
+    this.#form.append(this.#input, this.#button);
+    document.body.append(this.#form, this.#list);
+}</code></pre>
+        <p>Teď vytvořte novou metodu render, která přijme v parametru
+            <strong>tasks</strong> pole úkolů. Po zavolání této metody se do ul
+            seznamu přidají všechny úkoly z pole <strong>tasks</strong> a tím se
+            vykreslí na stránce.</p>
+        <pre class="language-javascript"><code>render(tasks) {
+    // Vykreslení úkolů do ul seznamu.
+}</code></pre>
+        <p>Doplňte tělo metody.</p>
+        <p>Jako poslední vytvořte metodu <strong>onAdd</strong>, která jako parametr
+            přijme callback, který se zavolá v případě, že uživatel bude chtít přidat
+            úkol. Callback dostane jako parametr text, který uživatel zadal do inputu.
+        </p>
+        <pre class="language-javascript"><code>onAdd(callback) {
+    this.#form.addEventListener('submit', event =&gt; {
+        event.preventDefault();
+        callback(this.#input.value);
+    });
+}</code></pre>
+        <p>event.preventDefault přidáváme, abychom zabránili odeslání formuláře, a
+            tím obnovení stránky.</p>
+        <h3>5. Vytváření controlleru</h3>
+        <p>Jako poslední se vytvoří controller, který se obecně stará o zpracování
+            požadavků. V našem případě bude hlavně propojovat model a view.</p>
+        <p>Vytvořte novou třídu <strong>Controller</strong>, která může být bez
+            <strong>export</strong>, jelikož ji nebudeme používat v jiném souboru. Do
+            třídy přidejte konstruktor, který bude mít dva parametry
+            <strong>model</strong> a <strong>view</strong>, které představují objekty
+            našich tříd. V konstruktoru postupně propojíme logiku modelu a view.</p>
+        <p>1. Z objektu <strong>model</strong> zavolejte metodu
+            <strong>onChange</strong>. Při změně v poli úkolů chceme, aby se nám znovu
+            vykreslil seznam úkolů na stránce. Tedy v callbacku budete volat
+            metodu <strong>render</strong> z objektu <strong>view</strong>.</p>
+        <pre
+                class="language-javascript"><code>model.onChange(tasks =&gt; view.render(tasks));</code></pre>
+        <p>2. Z objektu <strong>view</strong> zavolejte metodu
+            <strong>onAdd</strong>. V případě, že uživatel vyplnil input a klikne na
+            tlačítko Přidat, chceme, aby se nám úkol uložil do pole
+            <strong>tasks</strong> v objektu <strong>model</strong>. Tedy v callbacku
+            zavolejte metodu <strong>add</strong> z objektu <strong>model</strong>.
+        </p>
+        <pre
+                class="language-javascript"><code>view.onAdd(text =&gt; model.add(text));</code></pre>
+        <p></p>
+        <p>Jako poslední pod vytvořenou třídou <strong>Controller</strong> vytvořte
+            instance jednotlivých tříd (<strong>Model</strong>, <strong>View</strong>
+            a <strong>Controller</strong>). Nezapomeňte smazat testovací kód, pokud
+            jste nějaký vytvářeli. Nyní vyzkoušejte, zda aplikace funguje.</p>
+        <h3>Rozšíření aplikace</h3>
+        <p>Vyberte si minimálně jednu z možností rozšíření a tu vypracujte:</p>
+        <ol>
+            <li>Vylepšete vzhled aplikace.</li>
+            <li>Přidejte ukládání úkolů do úložiště prohlížeče (localStorage). -
+                https://www.w3schools.com/jsref/prop_win_localstorage.asp</li>
+            <li>Přidejte možnost označit úkol jako hotový.</li>
+        </ol>
+    </div>
+    <div id="slozitejsi" class="tab-pane fade" role="tabpanel">
+        <h3>Struktura</h3>
+        <ul>
+            <li><strong>index.html</strong> – připojuje pouze
+                <strong>controller.js</strong> jako modul</li>
+            <li><strong>model.js</strong>, <strong>view.js</strong>,
+                <strong>controller.js</strong> – každý soubor obsahuje jednu třídu</li>
+        </ul>
+        <h3>Rozhraní tříd</h3>
+        <p><strong>Model</strong></p>
+        <ul>
+            <li>privátní pole úkolů</li>
+            <li><code>add(text)</code> – přidá úkol, prázdný text ignoruje</li>
+            <li><code>getAll()</code> – vrátí všechny úkoly (tak, aby je nešlo upravit
+                zvenčí)</li>
+            <li><code>onChange(callback)</code> – callback se zavolá s aktuálními
+                úkoly při každé změně</li>
+        </ul>
+        <p><strong>View</strong></p>
+        <ul>
+            <li>v konstruktoru vytvoří formulář (input + tlačítko) a seznam úkolů</li>
+            <li><code>render(tasks)</code> – vykreslí předané úkoly</li>
+            <li><code>onAdd(callback)</code> – při odeslání formuláře zavolá callback
+                se zadaným textem</li>
+        </ul>
+        <p><strong>Controller</strong></p>
+        <ul>
+            <li>v konstruktoru přijme model a view a propojí je</li>
+        </ul>
+        <h3>Pravidla</h3>
+        <ul>
+            <li>Model nepracuje s DOM (žádné <code>document</code>).</li>
+            <li>View nemění data a nezná Model.</li>
+            <li>Controller nepracuje s DOM.</li>
+        </ul>
+        <h3>Rozšíření aplikace</h3>
+        <p>Vyberte si minimálně jednu z možností rozšíření a tu vypracujte:</p>
+        <ol>
+            <li>Vylepšete vzhled aplikace.</li>
+            <li>Přidejte ukládání úkolů do úložiště prohlížeče (localStorage). -
+                https://www.w3schools.com/jsref/prop_win_localstorage.asp</li>
+            <li>Přidejte možnost označit úkol jako hotový.</li>
+        </ol>
+    </div>
+</div>
+</body>
+</html>
