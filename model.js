@@ -1,17 +1,18 @@
 export class Model {
     #tasks = [];
-    #onChange = () => {};
 
     getAll() {
         return this.#tasks;
     }
 
-    add(title) {
-        title = title.trim();
-        if (title === '') return;
-        this.#tasks.push(title);
+    add(task) {
+        task = task.trim();
+        if (task === '') return;
+        this.#tasks.push(task);
         this.#onChange(this.getAll());
     }
+
+    #onChange;
 
     onChange(callback) {
         this.#onChange = callback;
