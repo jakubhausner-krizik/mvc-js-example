@@ -9,7 +9,7 @@
     architektuře MVC s využitím OOP.</p>
 <p>Výsledek:</p>
 <p><img class="img-fluid"
-        src="https://moodle.skolakrizik.cz/draftfile.php/14493/user/draft/820691943/image.png"
+        src="https://moodle.skolakrizik.cz/draftfile.php/14493/user/draft/995046633/image.png"
         width="239" height="164"></p>
 <p></p>
 <ul class="nav nav-pills ukol-tabs"
@@ -25,7 +25,7 @@
     <div id="zakladni" class="tab-pane fade show active" role="tabpanel">
         <h3>1. Vytvořte souborovou strukturu<img class="img-fluid"
                                                  style="float: right;"
-                                                 src="https://moodle.skolakrizik.cz/draftfile.php/14493/user/draft/820691943/image%20%281%29.png"
+                                                 src="https://moodle.skolakrizik.cz/draftfile.php/14493/user/draft/995046633/image%20%281%29.png"
                                                  width="187" height="177"></h3>
         <p>Ve svém projektu vytvořte 4 soubory:</p>
         <ul>
@@ -173,40 +173,39 @@ onChange(callback) {
     <div id="slozitejsi" class="tab-pane fade" role="tabpanel">
         <h3>Struktura</h3>
         <ul>
-            <li><strong>index.html</strong> – připojuje pouze
+            <li><strong>index.html</strong> připojuje pouze
                 <strong>controller.js</strong> jako modul</li>
             <li><strong>model.js</strong>, <strong>view.js</strong>,
-                <strong>controller.js</strong> – každý soubor obsahuje jednu třídu</li>
+                <strong>controller.js</strong> každý soubor obsahuje jednu třídu</li>
         </ul>
         <h3>Rozhraní tříd</h3>
         <p><strong>Model</strong></p>
         <ul>
-            <li>privátní pole úkolů</li>
-            <li><code>add(text)</code> – přidá úkol, prázdný text ignoruje</li>
-            <li><code>getAll()</code> – vrátí všechny úkoly (tak, aby je nešlo upravit
+            <li>privátní vlastnost pole úkolů</li>
+            <li><code>add(text)</code> přidá úkol, prázdný text ignoruje</li>
+            <li><code>getAll()</code> vrátí všechny úkoly (tak, aby je nešlo upravit
                 zvenčí)</li>
-            <li><code>onChange(callback)</code> – callback se zavolá s aktuálními
+            <li><code>onChange(callback)</code> callback se zavolá s aktuálními
                 úkoly při každé změně</li>
         </ul>
         <p><strong>View</strong></p>
         <ul>
-            <li>v konstruktoru vytvoří formulář (input + tlačítko) a seznam úkolů</li>
-            <li><code>render(tasks)</code> – vykreslí předané úkoly</li>
-            <li><code>onAdd(callback)</code> – při odeslání formuláře zavolá callback
+            <li>v konstruktoru se vytvoří formulář (input + tlačítko) a seznam úkolů</li>
+            <li><code>render(tasks)</code> vykreslí předané úkoly</li>
+            <li><code>onAdd(callback)</code> při odeslání formuláře zavolá callback
                 se zadaným textem</li>
         </ul>
         <p><strong>Controller</strong></p>
         <ul>
-            <li>v konstruktoru přijme model a view a propojí je</li>
+            <li>v konstruktoru se přijme model a view a propojí je</li>
         </ul>
         <h3>Pravidla</h3>
         <ul>
-            <li>Model nepracuje s DOM (žádné <code>document</code>).</li>
+            <li>Model ani Controller nepracují s DOM (žádné <code>document</code>).</li>
             <li>View nemění data a nezná Model.</li>
-            <li>Controller nepracuje s DOM.</li>
         </ul>
         <h3>Rozšíření aplikace</h3>
-        <p>Vyberte si minimálně jednu z možností rozšíření a tu vypracujte:</p>
+        <p>Až budete mít základ hotový vyberte si minimálně jednu z možností rozšíření a tu vypracujte:</p>
         <ol>
             <li>Vylepšete vzhled aplikace.</li>
             <li>Přidejte ukládání úkolů do úložiště prohlížeče (localStorage). -
